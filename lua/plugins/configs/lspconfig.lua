@@ -1,4 +1,5 @@
 local install_servers = {
+  'basedpyright',
   'bashls',
   'buf_ls',
   'clangd',
@@ -11,7 +12,6 @@ local install_servers = {
   'jsonls',
   'lua_ls',
   'marksman',
-  'pyright',
   'systemd_lsp', -- use `cargo` install, not 'mason-installer', installed in the user directory, may fail when editing non-user services
   -- 'rust_analyzer', -- rust_analyzer is started by rustaceanvim
   'ts_ls',
@@ -71,6 +71,13 @@ local settings = {
   yaml = { keyOrdering = false },
   typescript = { inlayHints = inlay_hints },
   javascript = { inlayHints = inlay_hints },
+  basedpyright = {
+    analysis = {
+      autoSearchPaths = true,
+      diagnosticMode = 'openFilesOnly',
+    },
+    disableTaggedHints = true,
+  },
 }
 
 local emmet_filetypes = {
