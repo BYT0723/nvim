@@ -349,6 +349,7 @@ require('lazy').setup({
   -- AI
   {
     'monkoose/neocodeium',
+    enabled = false,
     event = 'VeryLazy',
     keys = keymaps.NeoCodeium,
     opts = {
