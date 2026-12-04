@@ -311,12 +311,15 @@ require('lazy').setup({
   -- completion
   {
     'saghen/blink.cmp',
-    version = '1.*',
     dependencies = {
+      'saghen/blink.lib',
       'rafamadriz/friendly-snippets',
       { 'saghen/blink.compat', version = '2.*', lazy = true, opts = {} },
-      { 'Kaiser-Yang/blink-cmp-git' },
+      'Kaiser-Yang/blink-cmp-git',
     },
+    build = function()
+      require('blink.cmp').build():pwait()
+    end,
     opts = require('plugins.configs.cmp'),
   },
   {
