@@ -361,22 +361,6 @@ require('lazy').setup({
       vim.keymap.set({ 'n' },      'goo',   function() return require('opencode').operator('@this') .. '_' end, { desc = 'Send line to OpenCode', expr = true })
     end,
   },
-  {
-    'monkoose/neocodeium',
-    enabled = false,
-    event = 'VeryLazy',
-    keys = keymaps.NeoCodeium,
-    opts = {
-      show_label = false,
-      silent = true,
-      filter = function(bufnr)
-        return vim.tbl_contains(
-          { 'lua', 'go', 'python', 'rust' },
-          vim.api.nvim_get_option_value('filetype', { buf = bufnr })
-        )
-      end,
-    },
-  },
   -- lsp
   {
     'neovim/nvim-lspconfig',

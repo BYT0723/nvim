@@ -48,22 +48,10 @@ return {
           local location = MiniStatusline.section_location({ trunc_width = 75 })
           local search = MiniStatusline.section_searchcount({ trunc_width = 75 })
           local has_noice, noice = pcall(require, 'noice')
-          local has_neocodeium, neocodeium = pcall(require, 'neocodeium')
-          local codeium_status = '' -- 默认未知状态
-          if has_neocodeium then
-            local status, server_status = neocodeium.get_status()
-            local status_icons = {
-              [0] = '', -- 启用
-              [5] = '', -- 编码不支持
-              [6] = '󰆓', -- 特殊 buffer
-              default = '󰂭', -- 其他禁用状态
-            }
-            local server_icons = {
-              [0] = nil, -- 运行中 → 不覆盖插件状态图标
-              [1] = '󱘖', -- 连接中
-              [2] = '󰅖', -- 已停止
-            }
-            codeium_status = server_icons[server_status] or status_icons[status] or status_icons.default
+          local has_opencode, opencode = pcall(require, 'opencode.events.status')
+          local opencode_text = function()
+            local url = (opencode.url and opencode.url:gsub('^%w+://', '') or '')
+            return opencode.icon() .. ' ' .. url
           end
 
           return MiniStatusline.combine_groups({
@@ -74,7 +62,7 @@ return {
             '%=', -- End left alignment
             has_noice and { strings = { noice.api.status.command.get() } }, -- noice statusline command
             has_noice and { hl = mode_hl, strings = { noice.api.status.mode.get() } }, -- noice statusline mode (eg: recording)
-            has_neocodeium and { hl = 'MiniStatuslineInactive', strings = { '󰚩 ', codeium_status } }, -- neocodeium status
+            has_opencode and { hl = 'MiniStatuslineInactive', strings = { opencode_text() } },
             { hl = 'CurSearch', strings = { search } },
             { hl = 'MiniStatuslineFileinfo', strings = { fileinfo } },
             { hl = mode_hl, strings = { location } },

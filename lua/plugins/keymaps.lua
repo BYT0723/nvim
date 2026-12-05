@@ -59,16 +59,6 @@ M.Sniprun = {
   { '<leader>rC', function() require 'sniprun'.reset() end,             desc = 'sniprun cancel',          ft = {"markdown", "norg", "sh"} },
 }
 
--- stylua: ignore
-M.NeoCodeium = {
-  { '<A-f>', function() require('neocodeium').accept() end,              desc = 'Accept Next Line',    mode = 'i' },
-  { '<A-w>', function() require('neocodeium').accept_word() end,         desc = 'Accept Next Word',    mode = 'i', },
-  { '<A-l>', function() require('neocodeium').accept_line() end,         desc = 'Accept suggestion',   mode = 'i' },
-  { '<A-j>', function() require('neocodeium').cycle_or_complete() end,   desc = 'Next suggestion',     mode = 'i' },
-  { '<A-k>', function() require('neocodeium').cycle_or_complete(-1) end, desc = 'Prev suggestion',     mode = 'i' },
-  { '<A-c>', function() require('neocodeium').clear() end,               desc = 'clear ai suggestion', mode = 'i' },
-}
-
 M.Obsidian = {
   { '<leader>mn', '<cmd>Obsidian new<CR>', desc = 'obsidian new' },
   { '<leader>mt', '<cmd>Obsidian tags<CR>', desc = 'obsidian tags' },
@@ -148,13 +138,13 @@ M.maplsp = function(bufnr)
     { 'K',          function() vim.lsp.buf.hover() end,                                           desc = 'Hover Document' },
     { '<leader>=',  function() require('conform').format() end,                                   desc = 'Format' },
     { '<leader>=',  function() require('conform').format({ range = true }) end,                   desc = 'Format Range',       mode = 'v' },
-		{ "gd",         function() Snacks.picker.lsp_definitions() end,                               desc = "Goto Definition" },
-		{ "gD",         function() Snacks.picker.lsp_declarations() end,                              desc = "Goto Declaration" },
-		{ "gr",         function() Snacks.picker.lsp_references() end,                                desc = "References" },
-		{ "gi",         function() Snacks.picker.lsp_implementations() end,                           desc = "Goto Implementation" },
-		{ "gtd",        function() Snacks.picker.lsp_type_definitions() end,                          desc = "Goto T[y]pe Definition" },
-		{ "<leader>vs", function() Snacks.picker.lsp_symbols() end,                                   desc = "LSP Symbols" },
-		{ "<leader>vS", function() Snacks.picker.lsp_workspace_symbols() end,                         desc = "LSP Workspace Symbols" },
+    { "gd",         function() Snacks.picker.lsp_definitions() end,                               desc = "Goto Definition" },
+    { "gD",         function() Snacks.picker.lsp_declarations() end,                              desc = "Goto Declaration" },
+    { "gr",         function() Snacks.picker.lsp_references() end,                                desc = "References" },
+    { "gi",         function() Snacks.picker.lsp_implementations() end,                           desc = "Goto Implementation" },
+    { "gtd",        function() Snacks.picker.lsp_type_definitions() end,                          desc = "Goto T[y]pe Definition" },
+    { "<leader>vs", function() Snacks.picker.lsp_symbols() end,                                   desc = "LSP Symbols" },
+    { "<leader>vS", function() Snacks.picker.lsp_workspace_symbols() end,                         desc = "LSP Workspace Symbols" },
     { "<leader>ui", function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())end, desc = "Toggle inlay hints", mode = 'n' },
   }
   for _, key in pairs(lsp_keys) do
