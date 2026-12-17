@@ -102,10 +102,12 @@ local server_overrides = {
   html = { filetypes = { 'html', 'gohtmltmpl' } },
 }
 
+local capabilities = require('blink.cmp').get_lsp_capabilities()
+
 -- Use a loop to conveniently call 'setup' on multiple servers and
 -- map buffer local keybindings when the language server attaches
 for _, server in pairs(install_servers) do
-  local config = { on_attach = on_attach, settings = settings }
+  local config = { on_attach = on_attach, settings = settings, capabilities = capabilities }
   local overrides = server_overrides[server]
   if overrides then
     config = vim.tbl_deep_extend('force', config, overrides)

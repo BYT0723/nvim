@@ -364,6 +364,7 @@ require('lazy').setup({
   -- lsp
   {
     'neovim/nvim-lspconfig',
+    dependencies = { 'saghen/blink.cmp' },
     config = function()
       require('plugins.configs.lspconfig')
     end,
