@@ -150,7 +150,7 @@ require('lazy').setup({
 
   -- language
   -- rust
-  { 'mrcjkb/rustaceanvim', version = '^9', lazy = false },
+  { 'mrcjkb/rustaceanvim', enabled = false, version = '^9', lazy = false },
   { 'saecki/crates.nvim', ft = 'toml', opts = {} },
   -- golang
   {
