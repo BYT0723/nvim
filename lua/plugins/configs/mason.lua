@@ -9,7 +9,7 @@ local ensure_installed = {
   'dot-language-server',
   'emmet-ls',
   'eslint-lsp',
-  'gopls',
+  -- 'gopls', -- 由golang的开发工具由go.nvim通过go install去下载管理
   'html-lsp',
   'json-lsp',
   'lua-language-server',
@@ -29,7 +29,7 @@ local ensure_installed = {
   'checkmake',
   'codespell',
   'eslint_d',
-  'golangci-lint',
+  -- 'golangci-lint', -- 由golang的开发工具由go.nvim通过go install去下载管理
   'hadolint',
   'proselint',
   'protolint',
@@ -37,10 +37,10 @@ local ensure_installed = {
   'sqruff',
   'sqlfluff',
   -- Formatter
-  'gofumpt',
-  'goimports',
-  'gomodifytags',
-  'gotests',
+  -- 'gofumpt', -- 由golang的开发工具由go.nvim通过go install去下载管理
+  -- 'goimports', -- 由golang的开发工具由go.nvim通过go install去下载管理
+  -- 'gomodifytags', -- 由golang的开发工具由go.nvim通过go install去下载管理
+  -- 'gotests', -- 由golang的开发工具由go.nvim通过go install去下载管理
   'impl',
   'prettierd',
   'shfmt',
