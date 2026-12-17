@@ -93,6 +93,8 @@ return {
 
     hl.WhichKeyTitle = { bg = c.hint, fg = c.bg_dark }
     hl.BlinkCmpSource = bg_fix(hl.Comment)
+    hl.BlinkCmpLabelDetail = bg_fix(hl.Comment)
+    hl.BlinkCmpLabelDescription = bg_fix(hl.Comment)
 
     -- LspInlayHint样式
     if vim.opt.background:get() == 'dark' then
