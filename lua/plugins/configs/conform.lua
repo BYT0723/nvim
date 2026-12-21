@@ -1,7 +1,7 @@
 local exc_file = {
   lua = { 'keybindings.lua' },
-  cpp = { 'config.h' },
   c = {
+    'config.h',
     'dwm.c',
     'drw.c',
     'st.c',
