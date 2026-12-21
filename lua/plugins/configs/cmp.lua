@@ -49,8 +49,17 @@ return {
     menu = {
       draw = {
         -- align_to = 'cursor', -- label(default) / cursor / none
-        columns = { { 'kind_icon' }, { 'label' }, { 'label_description' }, { 'source_name' } },
+        columns = {
+          { 'kind_icon' },
+          { 'label', 'label_description', gap = 1 },
+          { 'kind', 'source_name', gap = 1 },
+        },
         components = {
+          kind = {
+            highlight = function()
+              return 'Comment'
+            end,
+          },
           source_name = {
             text = function(entry)
               return '[' .. (source_alias[entry.source_name] or entry.source_name) .. ']'
