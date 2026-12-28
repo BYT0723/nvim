@@ -7,7 +7,6 @@ local function map_lsp(bufnr)
   -- stylua: ignore
   local lsp_keys = {
     { '<leader>rn', function() vim.lsp.buf.rename() end,                                          desc = 'Global Rename',      mode = { 'n', 'x' } },
-    { "<leader>rs", function() require('refactoring').select_refactor() end,                      desc = 'Select Refactor',    mode = { 'n', 'x' }, },
     { '<leader>ca', function() vim.lsp.buf.code_action() end,                                     desc = 'Code Actions' },
     { '<leader>cl', function() vim.lsp.codelens.run() end,                                        desc = 'Code Lens' },
     { 'K',          function() vim.lsp.buf.hover() end,                                           desc = 'Hover Document' },

@@ -25,7 +25,7 @@ return {
     keys = keymaps.Diffview,
     opts = {},
   },
-  -- fold (暂不启动，依赖的promise-async与refactoring的以来async.nvim冲突)
+  -- fold
   {
     'kevinhwang91/nvim-ufo',
     dependencies = { 'kevinhwang91/promise-async' },

@@ -90,9 +90,9 @@ return {
       for _, ws in ipairs(opts.workspaces or {}) do
         local target_dir = ws.path .. '/' .. opts.templates.folder
         util.mkdir(target_dir)
-        local ok, _, code = os.execute('cp -rn ' .. src_dir .. '/* ' .. target_dir)
-        if not ok then
-          vim.notify('obsidian copy default templates error: ' .. code)
+        local result = vim.system({ 'cp', '-rn', src_dir .. '/.', target_dir }):wait()
+        if result.code ~= 0 then
+          vim.notify('obsidian copy default templates error: ' .. vim.trim(result.stderr or ''), vim.log.levels.ERROR)
         end
       end
       require('obsidian').setup(opts)

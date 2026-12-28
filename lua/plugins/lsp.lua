@@ -16,13 +16,6 @@ return {
     end,
     opts = require('plugins.configs.mason'),
   },
-  -- refactor
-  -- {
-  --   'ThePrimeagen/refactoring.nvim',
-  --   dependencies = { 'lewis6991/async.nvim' },
-  --   lazy = false,
-  --   opts = {},
-  -- },
   -- format manager
   {
     'stevearc/conform.nvim',

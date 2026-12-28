@@ -31,9 +31,6 @@ return {
         auto_expand(...)
       end
       require('luasnip.loaders.from_lua').load({ paths = {vim.fn.stdpath('config') .. '/snippets/lua'} })
-      vim.keymap.set({ 'i', 's' }, '<C-j>', function() return ls.jumpable(1)          and '<Plug>luasnip-jump-next' end,      { expr = true })
-      vim.keymap.set({ 'i', 's' }, '<C-k>', function() return ls.jumpable(-1)         and '<Plug>luasnip-jump-prev' end,      { expr = true })
-      vim.keymap.set({ 'i', 's' }, '<C-n>', function() return ls.expand_or_jumpable() and '<Plug>luasnip-expand-or-jump' end, { expr = true })
 			ls.setup(opts)
 		end,
   },

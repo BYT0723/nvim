@@ -52,7 +52,7 @@ vim.api.nvim_create_autocmd('BufReadPre', {
 
 -- auto set markdown
 vim.api.nvim_create_autocmd('FileType', { pattern = { 'markdown' }, command = 'setlocal conceallevel=2' })
-vim.api.nvim_create_autocmd('FileType', { pattern = { 'markdown' }, command = 'set wrap' })
+vim.api.nvim_create_autocmd('FileType', { pattern = { 'markdown' }, command = 'setlocal wrap' })
 
 vim.api.nvim_create_autocmd('RecordingEnter', {
   callback = function()

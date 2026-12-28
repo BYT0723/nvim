@@ -1,5 +1,5 @@
 -- 设置英文环境
-vim.cmd([[language en_US.UTF-8]])
+pcall(vim.cmd, 'language en_US.UTF-8')
 
 local set = vim.opt
 
@@ -10,6 +10,7 @@ set.termguicolors = true
 set.swapfile = false
 -- 忽略大小写
 set.ignorecase = true
+set.smartcase = true
 set.showmatch = true
 -- 隐藏底部模式显示， like "-- INSERT --"
 set.showmode = false
@@ -17,8 +18,6 @@ set.showmode = false
 set.wrap = false
 -- 高亮行
 set.cursorline = true
-
-set.complete = {}
 
 set.shiftwidth = 4
 set.tabstop = 4
