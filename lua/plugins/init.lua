@@ -193,7 +193,9 @@ require('lazy').setup({
   {
     '3rd/image.nvim',
     ft = { 'markdown', 'norg' },
-    opts = {},
+    opts = {
+      backend = 'sixel', -- "kitty" or "ueberzug" or "sixel"
+    },
   },
   -- neorg
   {
