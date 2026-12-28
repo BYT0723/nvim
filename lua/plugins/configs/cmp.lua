@@ -78,7 +78,6 @@ return {
       },
     },
   },
-  snippets = { preset = 'luasnip' },
   sources = {
     default = {
       'git',

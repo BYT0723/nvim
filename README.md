@@ -61,7 +61,7 @@ check your depend by `:checkhealth`
 │   └── toolchain.lua          # LSP / Mason / DAP 工具清单的单一来源
 ├── snippets
 │   ├── lua                    # 由 LuaSnip 加载的 Lua snippets
-│   ├── vscode                 # VSCode 格式 JSON snippets（当前仅作参考，未加载）
+│   ├── *.json                 # VSCode 格式 JSON snippets（由 blink 默认 snippet source 加载）
 │   └── README.md
 ├── .luarc.json
 ├── stylua.toml
