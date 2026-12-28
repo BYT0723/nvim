@@ -66,50 +66,11 @@ vim.api.nvim_create_autocmd('RecordingLeave', {
   end,
 })
 
---Start and stop mini-indentint plugins
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = {
-    'NvimTree',
-    'toggleterm',
-    'mason',
-    'Outline',
-    'lazy',
-    'leetcode.nvim',
-  },
-  callback = function()
-    vim.b.miniindentscope_disable = true
-  end,
-})
-
 -- 当aerc等邮件客户端打开时,关闭状态栏
 -- When AERC and other mail clients are opened, turn off the status bar
 vim.api.nvim_create_autocmd('FileType', {
   pattern = 'mail',
   callback = function()
     vim.opt.showtabline = 0
-  end,
-})
-
-vim.api.nvim_create_autocmd('QuitPre', {
-  callback = function()
-    local snacks_windows = {}
-    local floating_windows = {}
-    local windows = vim.api.nvim_list_wins()
-    for _, w in ipairs(windows) do
-      local filetype = vim.api.nvim_get_option_value('filetype', { buf = vim.api.nvim_win_get_buf(w) })
-      if filetype:match('snacks_') ~= nil then
-        table.insert(snacks_windows, w)
-      elseif vim.api.nvim_win_get_config(w).relative ~= '' then
-        table.insert(floating_windows, w)
-      end
-    end
-    if
-      1 == #windows - #floating_windows - #snacks_windows
-      and vim.api.nvim_win_get_config(vim.api.nvim_get_current_win()).relative == ''
-    then
-      for _, w in ipairs(snacks_windows) do
-        vim.api.nvim_win_close(w, true)
-      end
-    end
   end,
 })

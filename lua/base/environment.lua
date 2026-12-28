@@ -30,11 +30,6 @@ set.relativenumber = true
 -- 系统剪贴板
 set.clipboard = 'unnamedplus'
 
--- markdown preview
-vim.g.mkdp_browser = 'chromium'
-vim.g.mkdp_refresh_slow = 0
-vim.g.mkdp_auto_close = 0
-
 -- neovide
 if vim.g.neovide then
   vim.g.neovide_opacity = 0.9
@@ -46,13 +41,6 @@ if vim.g.neovide then
 end
 
 vim.g.lsp_inlay_hint_enabled = true
-
--- vim-go configuration
-vim.g.go_term_enabled = true
-vim.g.go_term_mode = 'split'
-vim.g.go_term_reuse = true
-vim.g.go_term_height = 10
-vim.g.go_term_width = 20
 
 vim.g.do_filetype_lua = true
 vim.g.did_load_filetypes = false

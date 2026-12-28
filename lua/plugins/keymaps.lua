@@ -8,6 +8,14 @@ M.Noice = {
 }
 
 -- stylua: ignore
+M.Opencode = {
+  { '<C-a>', function() require('opencode').ask('@this: ') end, mode = { 'n', 'x' }, desc = 'Ask OpenCode…' },
+  { '<C-x>', function() require('opencode').select() end, mode = { 'n', 'x' }, desc = 'Select OpenCode…' },
+  { 'go', function() return require('opencode').operator('@this') end, mode = { 'n', 'x' }, desc = 'Send rangeto OpenCode', expr = true },
+  { 'goo', function() return require('opencode').operator('@this') .. '_' end, mode = 'n', desc = 'Send line to OpenCode', expr = true },
+}
+
+-- stylua: ignore
 M.PanTran = {
   { '<leader>tw', 'yiw<cmd>Pantran mode=interactive target=zh<CR>p', desc = 'Translate word under cursor',    },
   { '<leader>tw', 'y<cmd>Pantran mode=interactive target=zh<CR>p',   desc = 'Translate text in the selected', mode = 'v', },
@@ -30,7 +38,7 @@ M.Diffview = {
 
 -- stylua: ignore
 M.Dap = {
-  { '<leader>du', function() require('plugins.configs.dap-local').DapToggle() end, desc = 'Toggle Dap UI',     },
+  { '<leader>du', function() require('plugins.setup.dap').DapToggle() end, desc = 'Toggle Dap UI',     },
   { '<leader>db', function() require('dap').toggle_breakpoint() end,               desc = 'Toggle Breakpoint', },
   { '<leader>dc', function() require('dap').continue() end,                        desc = 'Dap Continue',      },
   { '<leader>di', function() require('dap').step_into() end,                       desc = 'Step Into',         },
@@ -126,30 +134,5 @@ M.Snacks = {
   { "<leader>lE",    function() Snacks.terminal.get('yazi '..util.relative_path()) end,                        desc = "Yazi at current file" },
   { "<c-\\>",        function() Snacks.terminal.toggle() end,                                                  desc = "Toggle Terminal", mode = {'n',            't'} },
 }
-
--- lsp keybind
-M.maplsp = function(bufnr)
-  -- stylua: ignore
-  local lsp_keys = {
-    { '<leader>rn', function() vim.lsp.buf.rename() end,                                          desc = 'Global Rename',      mode = { 'n', 'x' } },
-    { "<leader>rs", function() require('refactoring').select_refactor() end,                      desc = 'Select Refactor',    mode = { 'n', 'x' }, },
-    { '<leader>ca', function() vim.lsp.buf.code_action() end,                                     desc = 'Code Actions' },
-    { '<leader>cl', function() vim.lsp.codelens.run() end,                                        desc = 'Code Lens' },
-    { 'K',          function() vim.lsp.buf.hover() end,                                           desc = 'Hover Document' },
-    { '<leader>=',  function() require('conform').format() end,                                   desc = 'Format' },
-    { '<leader>=',  function() require('conform').format({ range = true }) end,                   desc = 'Format Range',       mode = 'v' },
-    { "gd",         function() Snacks.picker.lsp_definitions() end,                               desc = "Goto Definition" },
-    { "gD",         function() Snacks.picker.lsp_declarations() end,                              desc = "Goto Declaration" },
-    { "gr",         function() Snacks.picker.lsp_references() end,                                desc = "References" },
-    { "gi",         function() Snacks.picker.lsp_implementations() end,                           desc = "Goto Implementation" },
-    { "gtd",        function() Snacks.picker.lsp_type_definitions() end,                          desc = "Goto T[y]pe Definition" },
-    { "<leader>vs", function() Snacks.picker.lsp_symbols() end,                                   desc = "LSP Symbols" },
-    { "<leader>vS", function() Snacks.picker.lsp_workspace_symbols() end,                         desc = "LSP Workspace Symbols" },
-    { "<leader>ui", function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())end, desc = "Toggle inlay hints", mode = 'n' },
-  }
-  for _, key in pairs(lsp_keys) do
-    vim.keymap.set(key.mode or 'n', key[1], key[2], { buffer = bufnr, silent = true, desc = key.desc, expr = key.expr })
-  end
-end
 
 return M
