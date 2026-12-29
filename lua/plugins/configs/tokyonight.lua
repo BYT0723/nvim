@@ -95,12 +95,5 @@ return {
     hl.BlinkCmpSource = bg_fix(hl.Comment)
     hl.BlinkCmpLabelDetail = bg_fix(hl.Comment)
     hl.BlinkCmpLabelDescription = bg_fix(hl.Comment)
-
-    -- LspInlayHint样式
-    if vim.opt.background:get() == 'dark' then
-      hl.LspInlayHint = {
-        fg = '#545c7e',
-      }
-    end
   end,
 }
