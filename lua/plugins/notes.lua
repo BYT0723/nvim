@@ -19,10 +19,9 @@ return {
   -- 关闭此插件，会覆盖tui,导致遮盖内容
   {
     '3rd/image.nvim',
+    enabled = false,
     ft = { 'markdown', 'norg' },
-    opts = {
-      backend = 'sixel', -- "kitty" or "ueberzug" or "sixel"
-    },
+    opts = {},
   },
   -- neorg
   {
