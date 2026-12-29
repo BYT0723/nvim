@@ -87,7 +87,7 @@ return {
     config = function(_, opts)
       local src_dir = vim.fn.stdpath('config') .. '/assets/obsidian_templates'
       for _, ws in ipairs(opts.workspaces or {}) do
-        local target_dir = ws.path .. '/' .. opts.templates.folder
+        local target_dir = vim.fn.expand(ws.path) .. '/' .. opts.templates.folder
         util.mkdir(target_dir)
         local result = vim.system({ 'cp', '-rn', src_dir .. '/.', target_dir }):wait()
         if result.code ~= 0 then
