@@ -1,5 +1,5 @@
 -- 设置英文环境
-pcall(vim.cmd, 'language en_US.UTF-8')
+pcall(function() vim.cmd('language en_US.UTF-8') end)
 
 local set = vim.opt
 
